@@ -1,0 +1,23 @@
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FB"
+textColor = "#111827"
+borderColor = "#E5E7EB"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFontSizes = ["2rem", "1.25rem", "1.1rem", "1rem", "0.95rem", "0.9rem"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 600
+baseRadius = "10px"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#F8FAFC"
+chartCategoricalColors = ["#2563EB", "#93B4F5", "#0EA5E9", "#F59E0B", "#10B981"]
+
+[theme.sidebar]
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+
+[client]
+toolbarMode = "minimal"

@@ -7,7 +7,6 @@ BATAS_CR = 0.10
 
 PASANGAN = [(i, j) for i in range(len(KODE)) for j in range(i + 1, len(KODE))]
 
-
 def buat_matriks(nilai_pasangan):
     n = len(KODE)
     A = np.ones((n, n))
@@ -15,7 +14,6 @@ def buat_matriks(nilai_pasangan):
         A[i, j] = nilai
         A[j, i] = 1 / nilai
     return A
-
 
 def hitung_ahp(nilai_pasangan):
     A = buat_matriks(nilai_pasangan)
@@ -83,3 +81,8 @@ def rentang_pasangan(jawaban, i, j):
         tengah = (bawah + atas) / 2
         opsi = [min(SKALA, key=lambda s: abs(np.log(s) - tengah))]
     return opsi, alasan
+
+def pasangan_paling_menyimpang(nilai_pasangan):
+    bobot = hitung_ahp(nilai_pasangan)["bobot"].values
+    selisih = [abs(np.log(nilai) - np.log(bobot[i] / bobot[j])) for (i, j), nilai in zip(PASANGAN, nilai_pasangan)]
+    return PASANGAN[int(np.argmax(selisih))]

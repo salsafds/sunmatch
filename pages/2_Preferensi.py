@@ -2,7 +2,7 @@ from fractions import Fraction
 
 import streamlit as st
 
-from core.ahp import KODE, PASANGAN, SKALA, rentang_pasangan
+from core.ahp import KODE, PASANGAN, SKALA, hitung_ahp, pasangan_paling_menyimpang, rentang_pasangan
 from core.scoring import HASIL_AKHIR, JENIS_KULIT, KRITERIA
 
 st.title("Preferensi Pengguna")
@@ -109,3 +109,19 @@ for nomor, ((i, j), simpanan) in enumerate(zip(PASANGAN, nilai_tersimpan), start
 
     jawaban[(i, j)] = nilai
     nilai_pasangan.append(nilai)
+
+pratinjau = hitung_ahp(nilai_pasangan)
+if not pratinjau["konsisten"]:
+    i, j = pasangan_paling_menyimpang(nilai_pasangan)
+    st.error(
+        f"Kombinasi penilaianmu terlalu ekstrem untuk diolah (CR = {pratinjau['cr']:.4f}). "
+        f"Coba kurangi selisih pada perbandingan **{nama(i)} vs {nama(j)}** atau pada pertanyaan-pertanyaan awal."
+    )
+
+if st.button("Hitung Rekomendasi", type="primary", icon=":material/arrow_forward:", disabled=not pratinjau["konsisten"]):
+    st.session_state["input_pengguna"] = {
+        "jenis_kulit": jenis_kulit,
+        "hasil_akhir": hasil_akhir,
+        "nilai_pasangan": nilai_pasangan,
+    }
+    st.switch_page("pages/3_Perhitungan_AHP.py")

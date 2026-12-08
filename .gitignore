@@ -5,9 +5,6 @@ venv/
 _pycache_/
 *.pyc
 
-# Database (dibuat ulang lewat seed.py)
-data/sunmatch.db
-
 # File sementara Excel saat file sedang dibuka
 ~$*.xlsx
 

@@ -1,5 +1,5 @@
 from core.ahp import hitung_ahp
-from core.database import load_alternatif
+from core.data import load_alternatif
 from core.scoring import matriks_keputusan
 from core.wp import hitung_wp
 

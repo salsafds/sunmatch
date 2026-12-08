@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.set_page_config(page_title="SunMatch", page_icon="☀️", layout="wide")
+st.set_page_config(page_title="SunMatch", page_icon="assets/logo.svg", layout="wide")
 st.logo("assets/logo.svg", size="large")
 
 halaman = st.navigation({

@@ -1,6 +1,6 @@
 import streamlit as st
 
-from core.database import load_alternatif
+from core.data import load_alternatif
 
 st.title("Selamat datang di SunMatch")
 st.caption("Sistem pendukung keputusan untuk membantu mahasiswa memilih sunscreen yang paling sesuai.")

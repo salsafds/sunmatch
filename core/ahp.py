@@ -43,3 +43,43 @@ def hitung_ahp(nilai_pasangan):
         "cr": cr,
         "konsisten": cr <= BATAS_CR,
     }
+
+SKALA = [9, 8, 7, 6, 5, 4, 3, 2, 1, 1/2, 1/3, 1/4, 1/5, 1/6, 1/7, 1/8, 1/9]
+_EPS = 1e-9
+_LOG_MAX = np.log(9)
+
+def _log_nilai(jawaban, a, b):
+    if (a, b) in jawaban:
+        return np.log(jawaban[(a, b)])
+    if (b, a) in jawaban:
+        return -np.log(jawaban[(b, a)])
+    return None
+
+def rentang_pasangan(jawaban, i, j):
+    bawah, atas = -_LOG_MAX, _LOG_MAX
+    jalur = []
+    for k in range(len(KODE)):
+        if k in (i, j):
+            continue
+        x1, x2 = _log_nilai(jawaban, i, k), _log_nilai(jawaban, k, j)
+        if x1 is None or x2 is None:
+            continue
+        if x1 >= -_EPS and x2 >= -_EPS:
+            lo, hi = max(x1, x2), min(x1 + x2, _LOG_MAX)
+        elif x1 <= _EPS and x2 <= _EPS:
+            lo, hi = max(x1 + x2, -_LOG_MAX), min(x1, x2)
+        else:
+            lo, hi = min(x1, x2), max(x1, x2)
+        bawah, atas = max(bawah, lo), min(atas, hi)
+        jalur.append((k, x1, x2, lo, hi))
+
+    alasan = [
+        (k, float(np.exp(x1)), float(np.exp(x2)))
+        for k, x1, x2, lo, hi in jalur
+        if abs(lo - bawah) < 1e-6 or abs(hi - atas) < 1e-6
+    ]
+    opsi = [s for s in SKALA if bawah - _EPS <= np.log(s) <= atas + _EPS]
+    if not opsi:
+        tengah = (bawah + atas) / 2
+        opsi = [min(SKALA, key=lambda s: abs(np.log(s) - tengah))]
+    return opsi, alasan

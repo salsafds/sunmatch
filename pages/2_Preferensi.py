@@ -65,7 +65,7 @@ hasil_akhir = kanan.selectbox(
     "Hasil akhir (finish) yang kamu sukai",
     HASIL_AKHIR,
     index=HASIL_AKHIR.index(sebelumnya.get("hasil_akhir", HASIL_AKHIR[0])),
-    help="Matte: tidak berkilap · Natural: seperti kulit asli · Dewy: lembap berkilau · Tinted: memberi sedikit warna",
+        help="Matte: tidak berkilap · Natural: seperti kulit asli · Dewy: lembap berkilau",
 )
 
 st.subheader("2. Tingkat kepentingan kriteria")

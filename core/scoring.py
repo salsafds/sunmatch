@@ -9,16 +9,15 @@ KRITERIA = {
 }
 
 JENIS_KULIT = ["Normal", "Kering", "Berminyak", "Kombinasi", "Sensitif", "Berjerawat"]
-HASIL_AKHIR = ["Matte", "Natural", "Dewy", "Tinted"]
+HASIL_AKHIR = ["Matte", "Natural", "Dewy"]
 
 NILAI_SPF_PLUS = 51
 SKOR_PA = {"PA+": 1, "PA++": 2, "PA+++": 3, "PA++++": 4}
 
 SKOR_C5 = {
-    "Matte": {"Matte": 5, "Natural": 3, "Dewy": 1, "Tinted": 4},
-    "Natural": {"Matte": 3, "Natural": 5, "Dewy": 3, "Tinted": 2},
-    "Dewy": {"Matte": 1, "Natural": 3, "Dewy": 5, "Tinted": 3},
-    "Tinted": {"Matte": 2, "Natural": 2, "Dewy": 3, "Tinted": 5},
+    "Matte":   {"Matte": 3, "Natural": 2, "Dewy": 1},
+    "Natural": {"Matte": 2, "Natural": 3, "Dewy": 2},
+    "Dewy":    {"Matte": 1, "Natural": 2, "Dewy": 3},
 }
 
 

@@ -17,7 +17,7 @@ with st.container(horizontal=True):
 st.subheader("1. Matriks keputusan")
 st.caption(
     "Nilai setiap produk pada tiap kriteria. C1 = harga per ml, C2 = SPF (50+ dihitung 51), C3 = PA (1–4), "
-    "C4 = kecocokan jenis kulit (1–3), C5 = kecocokan hasil akhir (1–5)."
+    "C4 = kecocokan jenis kulit (1–3), C5 = kecocokan hasil akhir (1–3)."
 )
 st.dataframe(
     matriks.rename(columns={"kode": "Kode", "nama_produk": "Nama Produk"}).style.format(
